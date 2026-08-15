@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bharath R - IT Student and Web Developer Portfolio">
+  <title>Bharath R | Web Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container">
+      <a href="#home" class="logo">Bharath<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-text">
+        <p class="eyebrow">HELLO, I'M</p>
+        <h1>Bharath <span>R</span></h1>
+        <h2>IT Student & <span>Web Developer</span></h2>
+        <p class="hero-description">
+          I build clean, responsive and user-friendly web applications while
+          continuously learning modern technologies and cybersecurity.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn primary" href="#projects">View My Work</a>
+          <a class="btn secondary" href="#contact">Contact Me</a>
+        </div>
+        <div class="socials">
+          <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="hero-image-wrap">
+        <div class="glow"></div>
+        <img src="background.png.jpeg" alt="Bharath R" class="profile-image">
+      </div>
+    </section>
+
+    <section class="section container" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">ABOUT ME</p>
+        <h2>Turning ideas into <span>web experiences</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <p>
+            I am a final-year B.Tech Information Technology student from Chennai,
+            Tamil Nadu. I enjoy creating websites and web applications and
+            exploring new technologies.
+          </p>
+          <p>
+            My interests include frontend development, backend development,
+            databases and cybersecurity. I am focused on improving my technical
+            and problem-solving skills through practical projects.
+          </p>
+        </div>
+        <div class="stats">
+          <div><strong>08+</strong><span>Technologies</span></div>
+          <div><strong>03</strong><span>Projects</span></div>
+          <div><strong>100%</strong><span>Learning Mindset</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">MY SKILLS</p>
+          <h2>Technologies I <span>work with</span></h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill">HTML5</div>
+          <div class="skill">CSS3</div>
+          <div class="skill">JavaScript</div>
+          <div class="skill">React.js</div>
+          <div class="skill">Node.js</div>
+          <div class="skill">Express.js</div>
+          <div class="skill">MongoDB</div>
+          <div class="skill">Java</div>
+          <div class="skill">SQL</div>
+          <div class="skill">Git & GitHub</div>
+          <div class="skill">Cybersecurity</div>
+          <div class="skill">Responsive Design</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="projects">
+      <div class="section-heading">
+        <p class="eyebrow">PROJECTS</p>
+        <h2>Some things I've <span>built</span></h2>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-number">01</div>
+          <h3>Personal Portfolio Website</h3>
+          <p>A responsive portfolio website showcasing my skills, projects and contact information.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-number">02</div>
+          <h3>EPF Calculator Web App</h3>
+          <p>A simple web application that calculates Employee Provident Fund values using user inputs.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-number">03</div>
+          <h3>School Management Dashboard</h3>
+          <p>A dashboard concept for managing student, teacher and academic information.</p>
+          <div class="tags"><span>JavaScript</span><span>Node.js</span><span>MongoDB</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container contact-box">
+        <div>
+          <p class="eyebrow">CONTACT</p>
+          <h2>Let's build something <span>great.</span></h2>
+          <p>Have a project, internship opportunity or collaboration idea? Send me a message.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:your-email@example.com">✉ your-email@example.com</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">in LinkedIn Profile</a>
+          <a href="https://github.com/" target="_blank" rel="noopener">⌘ GitHub Profile</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Bharath R. Built with HTML, CSS & JavaScript.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
