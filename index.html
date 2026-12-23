@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHARATH R | Portfolio</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Stylish Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Space Grotesk', sans-serif;
+      color: #ffffff;
+    }
+
+    body {
+      background-color: #050505;
+      color: #ffffff;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* 3D Video Background Container */
+    .video-bg-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      overflow: hidden;
+      perspective: 1200px;
+    }
+
+    #bg-video {
+      width: 108%;
+      height: 108%;
+      object-fit: cover;
+      position: absolute;
+      top: -4%;
+      left: -4%;
+      transform: scale(1.05) translate3d(0, 0, 0);
+      transition: transform 0.15s ease-out;
+      filter: brightness(1.06) contrast(1.1);
+    }
+
+    /* Very light overlay so background stays super clear */
+    .video-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0.24) 100%);
+      z-index: -1;
+    }
+
+    /* Top Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 36px;
+      margin: 20px auto;
+      max-width: 1120px;
+      background: transparent;
+      border: 2px solid rgba(15, 23, 42, 0.85);
+      border-radius: 50px;
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #ffffff;
+      -webkit-text-stroke: 1px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      -webkit-text-stroke: 0.4px rgba(0, 0, 0, 0.7);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.92);
+      transition: color 0.25s, transform 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 34px auto 100px;
+      padding: 0 20px;
+      perspective: 1000px;
+    }
+
+    /* Transparent Bento Card */
+    .card {
+      background: transparent;
+      border: 2px solid rgba(15, 23, 42, 0.85);
+      border-radius: 24px;
+      padding: 32px;
+      transition: transform 0.2s ease, border-color 0.3s ease;
+      transform-style: preserve-3d;
+    }
+
+    .card:hover {
+      border-color: #000000;
+    }
+
+    /* Hero Section */
+    .hero-card {
+      text-align: center;
+      padding: 50px 28px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffffff;
+      border: 1.5px solid rgba(0, 0, 0, 0.85);
+      border-radius: 999px;
+      padding: 5px 14px;
+      margin-bottom: 14px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+    }
+
+    .hero-card h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3.4rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 10px;
+      -webkit-text-stroke: 1.4px rgba(0, 0, 0, 0.88);
+      text-shadow: 0 3px 6px rgba(0, 0, 0, 0.92);
+    }
+
+    .hero-card p.subtitle {
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 28px;
+      letter-spacing: 2px;
+      -webkit-text-stroke: 0.6px rgba(0, 0, 0, 0.88);
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Social Direct Links */
+    .social-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-social {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #ffffff;
+      border: 2px solid rgba(0, 0, 0, 0.8);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-social:hover {
+      transform: translateY(-3px) scale(1.03);
+      border-color: #ffffff;
+    }
+
+    .whatsapp  { background: linear-gradient(135deg, #22c55e, #15803d); }
+    .github    { background: linear-gradient(135deg, #1f2937, #030712); }
+    .instagram { background: linear-gradient(135deg, #f59e0b, #db2777, #9333ea); }
+    .facebook  { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+
+    /* Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      margin-bottom: 18px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      -webkit-text-stroke: 0.6px rgba(0, 0, 0, 0.88);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      background: transparent;
+      border: 2px solid rgba(15, 23, 42, 0.85);
+      padding: 8px 15px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+    }
+
+    .project-item {
+      background: transparent;
+      padding: 16px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      border: 2px solid rgba(15, 23, 42, 0.82);
+    }
+
+    .project-item h3 {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+    }
+
+    .project-item p {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Floating WhatsApp Button */
+    .floating-wa {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 60px;
+      height: 60px;
+      background: #22c55e;
+      color: #ffffff;
+      border: 2px solid rgba(0, 0, 0, 0.8);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      text-decoration: none;
+      z-index: 999;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+      70% { box-shadow: 0 0 0 16px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; margin: 12px; }
+      .nav-links { display: none; }
+      .hero-card h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3D Background Video -->
+  <div class="video-bg-wrapper">
+    <video id="bg-video" autoplay loop muted playsinline>
+      <source src="myvideo.mp4.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="video-overlay"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">BHARATH R</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container" id="home">
+    <!-- Hero Card -->
+    <div class="card hero-card tilt-card">
+      <div class="badge">Personal Portfolio</div>
+      <h1>BHARATH R</h1>
+      <p class="subtitle">DEVELOPER &amp; CREATIVE DESIGNER</p>
+
+      <div class="social-buttons" id="contact">
+        <a href="https://wa.me/917499746367?text=Hi%20Bharath!%20I%20saw%20your%20portfolio." target="_blank" rel="noopener noreferrer" class="btn-social whatsapp">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+        <a href="https://github.com/bharathsurya123" target="_blank" rel="noopener noreferrer" class="btn-social github">
+          <i class="fa-brands fa-github"></i> GitHub
+        </a>
+        <a href="https://instagram.com/mr_bharath._45" target="_blank" rel="noopener noreferrer" class="btn-social instagram">
+          <i class="fa-brands fa-instagram"></i> Instagram
+        </a>
+        <a href="https://www.facebook.com/share/1EBbB4pc6t/" target="_blank" rel="noopener noreferrer" class="btn-social facebook">
+          <i class="fa-brands fa-facebook"></i> Facebook
+        </a>
+      </div>
+    </div>
+
+    <!-- Bento Grid -->
+    <div class="bento-grid">
+      <div class="card tilt-card" id="skills">
+        <h2><i class="fa-solid fa-code"></i> Skills</h2>
+        <div class="tags">
+          <span class="tag">HTML5 / CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">React / Next.js</span>
+          <span class="tag">UI / UX Design</span>
+          <span class="tag">3D Web Animation</span>
+          <span class="tag">Git &amp; GitHub</span>
+        </div>
+      </div>
+
+      <div class="card tilt-card" id="projects">
+        <h2><i class="fa-solid fa-rocket"></i> Projects</h2>
+        <div class="project-item">
+          <h3>3D Cinematic Portfolio</h3>
+          <p>Video parallax background with transparent Bento Grid layout.</p>
+        </div>
+        <div class="project-item">
+          <h3>Web Applications</h3>
+          <p>Fast, responsive, mobile-friendly websites with direct social integration.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Direct Chat Button -->
+  <a href="https://wa.me/917499746367?text=Hi%20Bharath!" target="_blank" rel="noopener noreferrer" class="floating-wa" title="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- 3D Parallax & Tilt Animation Script -->
+  <script>
+    const bgVideo = document.getElementById('bg-video');
+    const tiltCards = document.querySelectorAll('.tilt-card');
+
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 2;
+      const y = (e.clientY / window.innerHeight - 0.5) * 2;
+      bgVideo.style.transform = `scale(1.08) translate3d(${-x * 18}px, ${-y * 18}px, 0) rotateY(${x * 2}deg) rotateX(${-y * 2}deg)`;
+    });
+
+    tiltCards.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      });
+    });
+  </script>
+
+</body>
+</html>
